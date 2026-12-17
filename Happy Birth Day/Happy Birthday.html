@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 20th Birthday, My Boo! 🌻</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fff5d9, #ffdf91, #fff9e9);
+    font-family: Georgia, serif;
+    color: #70451d;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 18px;
+    position: relative;
+    z-index: 2;
+}
+
+.top-label {
+    color: #a8792c;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #a96613;
+    font-size: clamp(30px, 7vw, 48px);
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #99713b;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+/* SUNFLOWERS */
+
+.bouquet {
+    height: 260px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.flower {
+    position: absolute;
+    font-size: 85px;
+    animation: sway 3s ease-in-out infinite;
+    filter: drop-shadow(2px 5px 5px #9d752c45);
+}
+
+.flower:nth-child(1) {
+    transform: translate(-105px, -20px) rotate(-15deg);
+}
+
+.flower:nth-child(2) {
+    transform: translate(0, -75px);
+    font-size: 105px;
+    animation-delay: .5s;
+}
+
+.flower:nth-child(3) {
+    transform: translate(105px, -20px) rotate(15deg);
+    animation-delay: 1s;
+}
+
+.flower:nth-child(4) {
+    transform: translate(-60px, 75px);
+    font-size: 75px;
+    animation-delay: .7s;
+}
+
+.flower:nth-child(5) {
+    transform: translate(60px, 75px);
+    font-size: 75px;
+    animation-delay: .3s;
+}
+
+@keyframes sway {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+/* ENVELOPE */
+
+.instruction {
+    color: #98713a;
+    font-size: 15px;
+    margin: 10px 0 20px;
+}
+
+.envelope {
+    width: 230px;
+    height: 150px;
+    background: #d99a43;
+    position: relative;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 auto;
+    box-shadow: 0 12px 25px #8a622b45;
+    transition: .3s;
+}
+
+.envelope:hover {
+    transform: translateY(-8px);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 90px solid #f5c66e;
+    transform-origin: top;
+    transition: transform .6s;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope::after {
+    content: "💗";
+    font-size: 32px;
+    position: absolute;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    color: white;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+/* LETTER OVERLAY */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 31, 15, .72);
+    backdrop-filter: blur(7px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    z-index: 10;
+}
+
+.overlay.show {
+    display: flex;
+    animation: fadeIn .5s;
+}
+
+.letter {
+    background: #fffaf0;
+    border: 3px solid #e9c47c;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px 28px;
+    position: relative;
+    box-shadow: 0 15px 60px #0004;
+    animation: appear .6s;
+    background-image: radial-gradient(#e6c98d 0.7px, transparent 0.7px);
+    background-size: 20px 20px;
+}
+
+.letter-inner {
+    background: #fffaf0ed;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.letter h2 {
+    font-size: clamp(23px, 5vw, 31px);
+    color: #b47720;
+    margin-bottom: 8px;
+}
+
+.letter .date {
+    color: #bb955d;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.letter p {
+    text-align: left;
+    color: #725331;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.letter .signature {
+    text-align: right;
+    color: #b47720;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.close-btn {
+    background: #d99a43;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 28px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.close-btn:hover {
+    background: #ad741d;
+    transform: scale(1.05);
+}
+
+/* FLOATING DECORATIONS */
+
+.petal {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+.footer {
+    color: #a17c42;
+    margin-top: 28px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.music-note {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #a17c42;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media(max-width: 480px) {
+    .bouquet {
+        transform: scale(.85);
+        margin: -10px 0;
+    }
+
+    .letter {
+        padding: 22px 15px;
+    }
+
+    .letter p {
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top-label">
+        A SPECIAL DAY FOR SOMEONE SPECIAL
+    </div>
+
+    <h1>Happy 20th Birthday! 🎂</h1>
+
+    <p class="subtitle">
+        To my one and only Baby Boo 🌻
+    </p>
+
+    <div class="bouquet">
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌻</div>
+    </div>
+
+    <p class="instruction">
+        I made something special for you, my love. 💌
+        <br>
+        Click the envelope to read your birthday letter.
+    </p>
+
+    <div class="envelope" id="envelope" onclick="openLetter()">
+        <div class="envelope-label">OPEN YOUR LETTER ♡</div>
+    </div>
+
+    <p class="music-note">
+        ♫ A little birthday melody is waiting for you.
+    </p>
+
+    <div class="footer">
+        Made with endless love, just for you. 💗
+    </div>
+
+</div>
+
+<!-- BIRTHDAY LETTER -->
+
+<div class="overlay" id="overlay">
+
+    <div class="letter">
+        <div class="letter-inner">
+
+            <h2>Happy Birthday, My Boo! 🌻</h2>
+
+            <div class="date">
+                A little letter from someone who loves you endlessly ♡
+            </div>
+
+            <p>
+                Sa pinakamamahal kong babae in the whole wide
+                world, and to the most beautiful girl in my life,
+                HAPPY BIRTHDAY, MY LOVE! 💗
+            </p>
+
+            <p>
+                First of all, I want you to know how thankful
+                I am that you came into my life. You are one of
+                the most beautiful blessings I could ever ask for.
+                You make my days brighter, my heart happier,
+                and my life so much more meaningful.
+            </p>
+
+            <p>
+                I know na minsan may mga tampuhan tayo,
+                misunderstandings, and days na hindi tayo
+                nagkakaintindihan. But I want you to know
+                that I'm always here, and I will always be here.
+                No matter what happens, I will continue to
+                choose you, understand you, and love you.
+                Hindi po ako magsasawa na mahalin ka.
+            </p>
+
+            <p>
+                20 ka na po, my baby! 🥺💗
+                I wish for you to have more birthdays to come,
+                more achievements, more opportunities,
+                more happiness, and more beautiful memories.
+                I hope all your dreams slowly become reality.
+                You deserve every good thing this world has
+                to offer.
+            </p>
+
+            <p>
+                Uuwi pa po ako diyan, kaya please wait for me,
+                okay? I wish I could be beside you right now,
+                hug you tightly, kiss you, and celebrate your
+                special day together. I wish I could give you
+                these sunflowers personally and see that
+                beautiful smile of yours.
+            </p>
+
+            <p>
+                Happy birthday, Boo. Sana palagi kang maging
+                masaya at masigla. I hope you always feel loved,
+                appreciated, and valued. Sana palagi kang
+                maging maayos at okay, lalo na yung safety mo.
+                Please take care of yourself for me, my love.
+                Don't forget to eat, rest, and smile.
+            </p>
+
+            <p>
+                I want to be there for your happiest moments
+                and even during the days when everything
+                feels difficult. You don't have to face
+                everything alone because you have me.
+                I may not always be physically beside you,
+                but my heart will always be with you.
+            </p>
+
+            <p>
+                Mahal na mahal po kita, palagi, forever and
+                ever and ever. Hindi po ako mawawala.
+                I will keep loving you, supporting you,
+                and making memories with you.
+            </p>
+
+            <p>
+                You're the most valuable and special person
+                in my life. Thank you for being my baby,
+                my happiness, my comfort, and my favorite
+                person. I hope I can make you feel even
+                half as special as you make me feel every day.
+            </p>
+
+            <p>
+                Once again, HAPPY 20TH BIRTHDAY, ASAWA KO!
+                I hope this new chapter of your life brings
+                you endless blessings and countless reasons
+                to smile.
+            </p>
+
+            <p>
+                I love you so much, my Baby Boo.
+                Forever will never be enough to show
+                how much I love you.
+            </p>
+
+            <p class="signature">
+                Always yours,<br>
+                Your loving asawa ♡<br>
+                MWAHHHHHH! 😘💗
+            </p>
+
+            <button class="close-btn" onclick="closeLetter()">
+                Close Letter ♡
+            </button>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// LETTER OPEN AND CLOSE
+
+let audioContext = null;
+let musicTimers = [];
+let musicPlaying = false;
+
+function openLetter() {
+
+    document.getElementById("overlay")
+        .classList.add("show");
+
+    document.getElementById("envelope")
+        .classList.add("open");
+
+    if (!musicPlaying) {
+        playBirthdaySong();
+    }
+}
+
+function closeLetter() {
+
+    document.getElementById("overlay")
+        .classList.remove("show");
+
+    document.getElementById("envelope")
+        .classList.remove("open");
+
+    stopMusic();
+}
+
+document.getElementById("overlay")
+.addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeLetter();
+    }
+});
+
+// HAPPY BIRTHDAY MELODY
+// Synthesized using the browser's audio system.
+
+function playBirthdaySong() {
+
+    const AudioContext =
+        window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContext) return;
+
+    audioContext = new AudioContext();
+    musicPlaying = true;
+
+    const notes = [
+        [392, 0.35], [392, 0.35], [440, 0.7],
+        [392, 0.7], [523, 0.7], [494, 1],
+
+        [392, 0.35], [392, 0.35], [440, 0.7],
+        [392, 0.7], [587, 0.7], [523, 1],
+
+        [392, 0.35], [392, 0.35], [784, 0.7],
+        [659, 0.7], [523, 0.7], [494, 0.7],
+        [440, 1],
+
+        [698, 0.35], [698, 0.35], [659, 0.7],
+        [523, 0.7], [587, 0.7], [523, 1]
+    ];
+
+    let startTime = audioContext.currentTime + 0.2;
+
+    notes.forEach(([frequency, duration]) => {
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.12, startTime + 0.04
+        );
+
+        gain.gain.setValueAtTime(
+            0.12, startTime + duration * 0.7
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.0001, startTime + duration
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start(startTime);
+        oscillator.stop(startTime + duration);
+
+        startTime += duration + 0.06;
+    });
+
+    const totalDuration =
+        (startTime - audioContext.currentTime) * 1000;
+
+    const timer = setTimeout(() => {
+        musicPlaying = false;
+        if (audioContext) {
+            audioContext.close();
+            audioContext = null;
+        }
+    }, totalDuration + 300);
+
+    musicTimers.push(timer);
+}
+
+function stopMusic() {
+
+    musicTimers.forEach(clearTimeout);
+    musicTimers = [];
+
+    if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+    }
+
+    musicPlaying = false;
+}
+
+// FLOATING SUNFLOWERS AND HEARTS
+
+const decorations = [
+    "🌻", "🌼", "💛", "✨", "💗", "🌸"
+];
+
+function createPetal() {
+
+    const petal = document.createElement("div");
+
+    petal.className = "petal";
+
+    petal.innerHTML = decorations[
+        Math.floor(Math.random() * decorations.length)
+    ];
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+        (12 + Math.random() * 17) + "px";
+
+    petal.style.animationDuration =
+        (5 + Math.random() * 7) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+        petal.remove();
+    }, 12000);
+}
+
+setInterval(createPetal, 650);
+
+</script>
+
+</body>
+</html>
